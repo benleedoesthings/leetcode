@@ -8,6 +8,5 @@ class Solution:
             # all filled are empty except exchanged
             filled = (numBottles // numExchange)
             numBottles = filled + (numBottles % numExchange)
-            print("drank", drank, "filled", filled, "numBottles", numBottles)
 
         return drank
