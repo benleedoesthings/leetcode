@@ -14,15 +14,4 @@ class Solution:
             else:
                 s_list.append(s[i])
 
-            #print(s_list)
-
         return "".join(s_list)
-
-"""
-abc
-
-c
-
-
-
-"""
