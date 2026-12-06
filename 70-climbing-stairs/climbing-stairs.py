@@ -5,11 +5,13 @@ class Solution:
         if n == 2:
             return 2
 
-        dp = [0] * (n+1)
-        dp[1] = 1
-        dp[2] = 2
-
+        first = 1
+        second = 2
+        
         for i in range(3, n+1):
-            dp[i] = dp[i-1] + dp[i-2]
+            # second -> first
+            total = first + second
+            first = second
+            second = total
 
-        return dp[-1]
+        return second
