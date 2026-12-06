@@ -2,11 +2,11 @@ class Solution {
     public List<List<Integer>> ans = new ArrayList<>();
 
     public void helper(int[] nums, int index, List<Integer> curr) {
-        System.out.println("h(" + index + ", " + curr + ")");
+        //System.out.println("h(" + index + ", " + curr + ")");
 
         if (index >= nums.length) {
             ans.add(new ArrayList<>(curr));
-            System.out.println("Got out, added " + curr);
+            //System.out.println("Got out, added " + curr);
             return;
         }
 
