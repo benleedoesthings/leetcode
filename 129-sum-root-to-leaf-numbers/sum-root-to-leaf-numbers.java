@@ -17,29 +17,22 @@ class Solution {
     private int sum = 0;
 
     public int sumNumbers(TreeNode root) {
-        dfs(root, new ArrayList<>());
+        dfs(root, 0);
 
         return sum;
     }
 
-    public void dfs(TreeNode node, ArrayList<Integer> path) {
+    public void dfs(TreeNode node, int currSum) {
         if (node == null) return;
 
-        path.add(node.val);
+        currSum *= 10;
+        currSum += node.val;
 
-        dfs(node.left, path);
-        dfs(node.right, path);
-
-        // Do stuff on node if leaf
         if (node.left == null && node.right == null) {
-            //System.out.println(node.val + " " + path);
-            int ten = 1;
-            for (int i = path.size() - 1; i >= 0; i--) {
-                sum += ten * path.get(i);
-                ten *= 10;
-            }
+            sum += currSum;
         }
 
-        path.removeLast();
+        dfs(node.left, currSum);
+        dfs(node.right, currSum);
     }
 }
