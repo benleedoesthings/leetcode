@@ -1,3 +1,10 @@
+/*
+realizations I had which prevented me from solving on first attempt:
+- Did grid[m][n] instead of grid[i][j]
+- Wrote just i, j instead of new Pair(i, j) (ew java)
+- Counted ALL spaces on the grid instead of ONLY oranges i.e. 1's and 2's (I counted 0's)
+*/
+
 record Pair(int row, int col) {}
 
 class Solution {
