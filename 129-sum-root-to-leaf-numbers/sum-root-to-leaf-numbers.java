@@ -17,18 +17,18 @@ class Solution {
     private int sum = 0;
 
     public int sumNumbers(TreeNode root) {
-        post(root, new ArrayList<>());
+        dfs(root, new ArrayList<>());
 
         return sum;
     }
 
-    public void post(TreeNode node, ArrayList<Integer> path) {
+    public void dfs(TreeNode node, ArrayList<Integer> path) {
         if (node == null) return;
 
         path.add(node.val);
 
-        post(node.left, path);
-        post(node.right, path);
+        dfs(node.left, path);
+        dfs(node.right, path);
 
         // Do stuff on node if leaf
         if (node.left == null && node.right == null) {
