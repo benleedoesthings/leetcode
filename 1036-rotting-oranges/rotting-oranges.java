@@ -32,8 +32,6 @@ class Solution {
 
         // bfs
         while (!queue.isEmpty() && vis.size() < numOranges) {
-            System.out.println(queue + " " + vis);
-
             int currSize = queue.size();
             for (int i = 0; i < currSize; i++) {
                 Pair curr = queue.remove();
