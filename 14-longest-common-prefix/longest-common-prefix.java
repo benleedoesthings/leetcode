@@ -12,6 +12,8 @@ class Solution {
                     curr = str.charAt(i);
                 }
             }
+            // Every string will have the same character at that index
+            // so just add the character from the first one cuz it works lol
             sb.append(strs[0].charAt(i));
             i++;
         }
