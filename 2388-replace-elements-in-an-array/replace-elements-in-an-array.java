@@ -5,8 +5,6 @@ class Solution {
             indices.put(nums[i], i);
         }
 
-        System.out.println(indices);
-
         for (int[] operation : operations) {
             int oldNum = operation[0];
             int newNum = operation[1];
