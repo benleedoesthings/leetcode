@@ -20,7 +20,6 @@ public:
                 
                 if (!visited.count({i, j})) {
                     dfs(grid, visited, i, j);
-                    cout << "added 1 to count" << endl;
                     count++;
                 }
             }
@@ -38,7 +37,6 @@ public:
         int rowDown = sr + 1;
         int colLeft = sc - 1;
         int colRight = sc + 1;
-        cout << "checking: " << sr << " " << sc <<endl;
         
         visited.insert({sr, sc});
         
