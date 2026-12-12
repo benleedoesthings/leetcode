@@ -17,7 +17,6 @@ class Solution:
         # -5, 7, 1
         # 7, -5, 1
 
-        ans_sign = 1
         total_prod = 1
 
         nums.sort(key=lambda x: abs(x), reverse=True)
@@ -32,8 +31,6 @@ class Solution:
                 else:
                     # O(2) is O(1), who cares -me, 2026
                     return max(100000 * total_prod, -100000 * total_prod)
-            elif num < 0:
-                ans_sign *= -1
 
             total_prod *= num
 
