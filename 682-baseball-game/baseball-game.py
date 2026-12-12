@@ -1,15 +1,19 @@
 class Solution:
     def calPoints(self, operations: list[str]) -> int:
-        ans = []
+        stack = []
+        ret = 0
 
         for op in operations:
             if op == "C":
-                ans.pop()
+                ret -= stack.pop()
             elif op == "D":
-                ans.append(int(ans[-1]) * 2)
+                stack.append(int(stack[-1]) * 2)
+                ret += stack[-1]
             elif op == "+":
-                ans.append(int(ans[-1]) + int(ans[-2]))
+                stack.append(int(stack[-1]) + int(stack[-2]))
+                ret += stack[-1]
             else:
-                ans.append(int(op)) 
+                stack.append(int(op))
+                ret += stack[-1]
 
-        return sum(ans)
+        return ret
