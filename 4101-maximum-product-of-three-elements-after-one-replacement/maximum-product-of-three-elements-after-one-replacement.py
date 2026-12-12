@@ -17,25 +17,18 @@ class Solution:
         # -5, 7, 1
         # 7, -5, 1
 
-        total_prod = 1
+        # Find top 2 largest magnitude #s
+        ans = 1
+        first = 0
+        second = 0
+        for num in nums:
+            curr = abs(num)
+            if curr > first:
+                second = first
+                first = curr
+            elif curr > second:
+                second = curr
 
-        nums.sort(key=lambda x: abs(x), reverse=True)
-        nums = nums[:3] # top 3 only
+        return max(first*second*100000, first*second*-100000)
 
-        # Check for multiple 0's, if so, thats invalid
-        # there would be more than one 0 if 0 is NOT the last item as it's sorted
-        for i, num in enumerate(nums):
-            if num == 0:
-                if i != len(nums) - 1:
-                    return 0
-                else:
-                    # O(2) is O(1), who cares -me, 2026
-                    return max(100000 * total_prod, -100000 * total_prod)
-
-            total_prod *= num
-
-        # Remove the last number, replace that with 10^5
-        total_prod = total_prod // nums[-1]
-
-        return max(100000 * total_prod, -100000 * total_prod)        
-        
+            
