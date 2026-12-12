@@ -29,6 +29,6 @@ class Solution:
             elif curr > second:
                 second = curr
 
-        return max(first*second*100000, first*second*-100000)
+        return first * second * 100000
 
             
