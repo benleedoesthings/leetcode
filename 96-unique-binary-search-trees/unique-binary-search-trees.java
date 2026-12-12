@@ -14,6 +14,9 @@ class Solution {
         // # of right nodes = total # of nodes - root
         // # of left nodes = root - 1
 
+        // multiply # of possible trees on left * # of possible trees on right to get total combinations
+        // cuz that's how math works
+
         int totalTrees = 0;
         for (int i = 1; i <= n; i++) {
             totalTrees += numTrees(i - 1) * numTrees(n - i);
