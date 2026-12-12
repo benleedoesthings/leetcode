@@ -30,6 +30,7 @@ class Solution:
                 if i != len(nums) - 1:
                     return 0
                 else:
+                    # O(2) is O(1), who cares -me, 2026
                     return max(100000 * total_prod, -100000 * total_prod)
             elif num < 0:
                 ans_sign *= -1
