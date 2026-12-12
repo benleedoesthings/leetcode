@@ -22,7 +22,6 @@ class Solution:
 
         nums.sort(key=lambda x: abs(x), reverse=True)
         nums = nums[:3] # top 3 only
-        print(nums)
 
         # Check for multiple 0's, if so, thats invalid
         # there would be more than one 0 if 0 is NOT the last item as it's sorted
