@@ -9,17 +9,13 @@ class Solution {
         numRows = grid.length;
         numCols = grid[0].length;
 
-        //Set<Pair> vis = new HashSet<>();
-
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numCols; j++) {
                 if (grid[i][j] == '1') {
                     Pair currPair = new Pair(i, j);
 
-                    //if (!vis.contains(currPair)) {
-                        dfs(currPair, grid);
-                        count++;
-                    //}
+                    dfs(currPair, grid);
+                    count++;
                 }
             }
         }
@@ -31,14 +27,11 @@ class Solution {
         int row = pair.row();
         int col = pair.col();
 
-        //if (vis.contains(pair)) return;
-
         if (row < 0 || row >= numRows || col < 0 || col >= numCols) {
             return;
         }
         if (grid[row][col] == '0') return;
 
-        //vis.add(pair);
         grid[row][col] = '0';
 
         int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
