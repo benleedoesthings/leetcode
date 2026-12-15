@@ -9,7 +9,7 @@ class Solution {
         numRows = grid.length;
         numCols = grid[0].length;
 
-        Set<Pair> vis = new HashSet<>();
+        //Set<Pair> vis = new HashSet<>();
 
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < numCols; j++) {
@@ -17,7 +17,7 @@ class Solution {
                     Pair currPair = new Pair(i, j);
 
                     //if (!vis.contains(currPair)) {
-                        dfs(currPair, vis, grid);
+                        dfs(currPair, grid);
                         count++;
                     //}
                 }
@@ -27,11 +27,10 @@ class Solution {
         return count;
     }
 
-    public void dfs(Pair pair, Set<Pair> vis, char[][] grid) {
+    public void dfs(Pair pair, char[][] grid) {
         int row = pair.row();
         int col = pair.col();
 
-        // pretty important
         //if (vis.contains(pair)) return;
 
         if (row < 0 || row >= numRows || col < 0 || col >= numCols) {
@@ -44,7 +43,7 @@ class Solution {
 
         int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
         for (int[] dir : directions) {
-            dfs(new Pair(row + dir[0], col + dir[1]), vis, grid);
+            dfs(new Pair(row + dir[0], col + dir[1]), grid);
         }
     }
 }
