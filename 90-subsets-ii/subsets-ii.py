@@ -34,6 +34,4 @@ class Solution:
 
         helper(0, [])
 
-        #print(hashes)
-
         return ans
