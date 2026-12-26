@@ -7,4 +7,4 @@ class Solution:
             else:
                 ans.remove(bulb)
 
-        return sorted(list(ans))
+        return sorted(ans)
